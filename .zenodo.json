@@ -1,0 +1,13 @@
+{
+  "title": "arabic-plagiarism-llm: code and results for Arabic plagiarism detection on AraPlagDet with LLMs as sentence verifiers",
+  "upload_type": "software",
+  "description": "Code, retrieval candidates, LLM unit scores and results for the study 'Arabic Plagiarism Detection from Source Retrieval to Passage Localization with Large Language Models as Sentence Verifiers', on the training and test parts of the AraPlagDet / ExAra corpus. The corpus itself is not included; it is available at https://doi.org/10.5281/zenodo.6607799.",
+  "creators": [
+    {"name": "Saidi, Mohammed El-Fatih", "affiliation": "LTALA, University of Tlemcen; Ecole Supérieure en Informatique, Sidi Bel Abbes, Algeria"},
+    {"name": "Abderrahim, Mohammed Alaeddine", "affiliation": "LTALA, University of Tlemcen, Algeria"}
+  ],
+  "keywords": ["Arabic plagiarism detection", "large language models", "AraPlagDet", "text alignment", "source retrieval"],
+  "license": "MIT",
+  "access_right": "open",
+  "related_identifiers": [{"identifier": "10.5281/zenodo.6607799", "relation": "references", "resource_type": "dataset"}]
+}
