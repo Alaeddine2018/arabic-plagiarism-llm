@@ -1,5 +1,7 @@
 # Arabic plagiarism detection with LLMs as sentence verifiers
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24632976.svg)](https://doi.org/10.5281/zenodo.24632976)
+
 Code and results for the paper
 
 > M. E.-F. Saidi, M. A. Abderrahim. *Arabic Plagiarism Detection from Source Retrieval to Passage
