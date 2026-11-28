@@ -6,7 +6,7 @@ Code and results for the paper
 > Localization with Large Language Models as Sentence Verifiers*. Submitted to the International
 > Journal of Intelligent Engineering and Systems.
 
-The pipeline works on the AraPlagDet corpus (FIRE 2015):
+The pipeline works on the training and test parts of the AraPlagDet / ExAra corpus (FIRE 2015):
 
 1. **Source retrieval.** The source documents are mixed with 100,000 Arabic Wikipedia articles.
    Each suspicious document is cut into chunks, and each chunk is a BM25 query (also dense e5 and a
@@ -65,10 +65,17 @@ Each `llm_*` folder holds `units.json` (pair, offsets and lexical score of every
 pip install -r requirements.txt
 ```
 
-The corpus is not included. Download the AraPlagDet external plagiarism corpus
-(ExAraCorpusPAN2015, training and test parts) from its organizers and pass the folder that contains
-both parts with `--corpus`. The parts are recognised by their number of suspicious documents
-(607 and 601).
+The corpus is not included. We used both parts (training and test) of the ExAra corpus, the
+evaluation corpus for Arabic external plagiarism detection of the AraPlagDet PAN@FIRE 2015 shared
+task. It is available on Zenodo: [10.5281/zenodo.6607799](https://doi.org/10.5281/zenodo.6607799).
+Unpack it and pass the folder that contains both parts with `--corpus`. The parts are recognised by
+their number of suspicious documents (607 for training, 601 for test).
+
+If you use the corpus, cite its authors:
+
+> I. Bensalem, I. Boukhalfa, P. Rosso, L. Abouenour, K. Darwish, S. Chikhi. Overview of the
+> AraPlagDet PAN@FIRE2015 Shared Task on Arabic Plagiarism Detection. FIRE 2015 Working Notes,
+> CEUR-WS vol. 1587, pp. 111-122, 2015.
 
 ## Reproducing
 
