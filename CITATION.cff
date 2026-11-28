@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Arabic plagiarism detection with LLMs as sentence verifiers: code and results"
+version: 1.0.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/Alaeddine2018/arabic-plagiarism-llm"
+authors:
+  - family-names: Saidi
+    given-names: Mohammed El-Fatih
+    affiliation: "LTALA, University of Tlemcen; Ecole Supérieure en Informatique, Sidi Bel Abbes, Algeria"
+  - family-names: Abderrahim
+    given-names: Mohammed Alaeddine
+    affiliation: "LTALA, University of Tlemcen, Algeria"

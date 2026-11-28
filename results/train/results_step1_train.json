@@ -1,0 +1,806 @@
+{
+ "part": "train",
+ "protocol": "AraPlagDet train part only; 5-fold cross-validation over suspicious documents: every threshold is chosen on the other folds and applied to the held-out fold; detections of all folds are pooled and scored once with plagdet over all cases",
+ "fold_sizes": [
+  122,
+  122,
+  121,
+  121,
+  121
+ ],
+ "wiki": {
+  "kept": 100000,
+  "removed_overlap": 579
+ },
+ "collection": {
+  "docs": 100567,
+  "passages": 407811
+ },
+ "retrieval": {
+  "bm25": {
+   "pair_recall": 0.8998422712933754,
+   "pair_precision": 0.694884287454324,
+   "avg_candidates": 2.7051070840197693,
+   "case_recall_by_obfuscation": {
+    "none": 0.9382183908045977,
+    "word shuffling": 0.9021739130434783,
+    "phrase shuffling": 0.9020618556701031,
+    "manual synonym substitution": 0.9408284023668639,
+    "manual paraphrasing": 1.0
+   }
+  },
+  "dense": {
+   "pair_recall": 0.7184542586750788,
+   "pair_precision": 0.5458358298382265,
+   "avg_candidates": 2.7495881383855023,
+   "case_recall_by_obfuscation": {
+    "none": 0.8333333333333334,
+    "word shuffling": 0.7282608695652174,
+    "phrase shuffling": 0.6597938144329897,
+    "manual synonym substitution": 0.7159763313609467,
+    "manual paraphrasing": 1.0
+   }
+  },
+  "hybrid": {
+   "pair_recall": 0.8438485804416404,
+   "pair_precision": 0.6279342723004695,
+   "avg_candidates": 2.8072487644151565,
+   "case_recall_by_obfuscation": {
+    "none": 0.9209770114942529,
+    "word shuffling": 0.8586956521739131,
+    "phrase shuffling": 0.8041237113402062,
+    "manual synonym substitution": 0.8698224852071006,
+    "manual paraphrasing": 1.0
+   }
+  }
+ },
+ "retrieval_config_per_fold": {
+  "bm25": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "dense": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "hybrid": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "alignment": {
+  "sentence-overlap": {
+   "pairs_given": {
+    "precision": 0.9488716982111167,
+    "recall": 0.9253887400109247,
+    "granularity": 1.4124021673690548,
+    "plagdet": 0.7375087849635757,
+    "n_cases": 1725,
+    "n_dets": 2385
+   },
+   "pairs_given_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.931493725731775,
+     "recall": 0.7081135993470394,
+     "granularity": 1.0,
+     "plagdet": 0.8045870066668611,
+     "n_cases": 22,
+     "n_dets": 18
+    },
+    "manual synonym substitution": {
+     "precision": 0.9872954914449856,
+     "recall": 0.9444395164872225,
+     "granularity": 1.0180722891566265,
+     "plagdet": 0.9530239140386384,
+     "n_cases": 169,
+     "n_dets": 170
+    },
+    "none": {
+     "precision": 0.9622771650701888,
+     "recall": 0.9913259947630829,
+     "granularity": 1.007183908045977,
+     "plagdet": 0.9715599167298822,
+     "n_cases": 696,
+     "n_dets": 723
+    },
+    "phrase shuffling": {
+     "precision": 0.8560143860357998,
+     "recall": 0.6014529972231589,
+     "granularity": 1.326241134751773,
+     "plagdet": 0.580051276992848,
+     "n_cases": 194,
+     "n_dets": 196
+    },
+    "word shuffling": {
+     "precision": 0.9506624957871134,
+     "recall": 0.954133579550421,
+     "granularity": 1.9859375,
+     "plagdet": 0.6034751931786384,
+     "n_cases": 644,
+     "n_dets": 1278
+    }
+   },
+   "full_bm25": {
+    "precision": 0.9338033244825669,
+    "recall": 0.8548322922632775,
+    "granularity": 1.441329856584094,
+    "plagdet": 0.6931716804210357,
+    "n_cases": 1725,
+    "n_dets": 2289
+   },
+   "full_bm25_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.931493725731775,
+     "recall": 0.7081135993470394,
+     "granularity": 1.0,
+     "plagdet": 0.8045870066668611,
+     "n_cases": 22,
+     "n_dets": 18
+    },
+    "manual synonym substitution": {
+     "precision": 0.9865014596602972,
+     "recall": 0.8861553049035235,
+     "granularity": 1.0192307692307692,
+     "plagdet": 0.9209257459372094,
+     "n_cases": 169,
+     "n_dets": 160
+    },
+    "none": {
+     "precision": 0.9613054349716443,
+     "recall": 0.9297638731284608,
+     "granularity": 1.007656967840735,
+     "plagdet": 0.940089097189883,
+     "n_cases": 696,
+     "n_dets": 679
+    },
+    "phrase shuffling": {
+     "precision": 0.8674153917113842,
+     "recall": 0.5383987535941855,
+     "granularity": 1.359375,
+     "plagdet": 0.5365011427888713,
+     "n_cases": 194,
+     "n_dets": 182
+    },
+    "word shuffling": {
+     "precision": 0.9546584072034446,
+     "recall": 0.8659657523992899,
+     "granularity": 2.075993091537133,
+     "plagdet": 0.5602235942757443,
+     "n_cases": 644,
+     "n_dets": 1207
+    }
+   },
+   "full_dense": {
+    "precision": 0.9319823221719349,
+    "recall": 0.7153668192911117,
+    "granularity": 1.5210608424336973,
+    "plagdet": 0.6067571573779259,
+    "n_cases": 1725,
+    "n_dets": 2032
+   },
+   "full_dense_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.931493725731775,
+     "recall": 0.7081135993470394,
+     "granularity": 1.0,
+     "plagdet": 0.8045870066668611,
+     "n_cases": 22,
+     "n_dets": 18
+    },
+    "manual synonym substitution": {
+     "precision": 0.9825825285939319,
+     "recall": 0.6860380631678807,
+     "granularity": 1.025,
+     "plagdet": 0.7937343679408851,
+     "n_cases": 169,
+     "n_dets": 124
+    },
+    "none": {
+     "precision": 0.9646029789446697,
+     "recall": 0.8260216616101129,
+     "granularity": 1.0086206896551724,
+     "plagdet": 0.8844615115741783,
+     "n_cases": 696,
+     "n_dets": 601
+    },
+    "phrase shuffling": {
+     "precision": 0.9132575538392038,
+     "recall": 0.3902261301530119,
+     "granularity": 1.4842105263157894,
+     "plagdet": 0.41652359021068414,
+     "n_cases": 194,
+     "n_dets": 144
+    },
+    "word shuffling": {
+     "precision": 0.957748146739413,
+     "recall": 0.7016675243568915,
+     "granularity": 2.3091684434968016,
+     "plagdet": 0.46913603008045196,
+     "n_cases": 644,
+     "n_dets": 1090
+    }
+   },
+   "full_hybrid": {
+    "precision": 0.934792883495612,
+    "recall": 0.8192757191876192,
+    "granularity": 1.4618528610354224,
+    "plagdet": 0.6718478026710364,
+    "n_cases": 1725,
+    "n_dets": 2223
+   },
+   "full_hybrid_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.931493725731775,
+     "recall": 0.7081135993470394,
+     "granularity": 1.0,
+     "plagdet": 0.8045870066668611,
+     "n_cases": 22,
+     "n_dets": 18
+    },
+    "manual synonym substitution": {
+     "precision": 0.9855049231251514,
+     "recall": 0.8253221715360777,
+     "granularity": 1.0206896551724138,
+     "plagdet": 0.8851857677629142,
+     "n_cases": 169,
+     "n_dets": 149
+    },
+    "none": {
+     "precision": 0.9606092808781806,
+     "recall": 0.9125967264612445,
+     "granularity": 1.0078003120124805,
+     "plagdet": 0.9307607351881505,
+     "n_cases": 696,
+     "n_dets": 667
+    },
+    "phrase shuffling": {
+     "precision": 0.8761511322794965,
+     "recall": 0.46676826986868053,
+     "granularity": 1.4107142857142858,
+     "plagdet": 0.4797789035056797,
+     "n_cases": 194,
+     "n_dets": 166
+    },
+    "word shuffling": {
+     "precision": 0.9553513811158195,
+     "recall": 0.8268203469749396,
+     "granularity": 2.130434782608696,
+     "plagdet": 0.5384298489098297,
+     "n_cases": 644,
+     "n_dets": 1181
+    }
+   }
+  },
+  "ngram": {
+   "pairs_given": {
+    "precision": 0.910371461357816,
+    "recall": 0.5941741797694733,
+    "granularity": 1.0549763033175354,
+    "plagdet": 0.6919753126840733,
+    "n_cases": 1725,
+    "n_dets": 1212
+   },
+   "pairs_given_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.9229424378479469,
+     "recall": 0.48530590623673775,
+     "granularity": 1.0666666666666667,
+     "plagdet": 0.6073897596636078,
+     "n_cases": 22,
+     "n_dets": 17
+    },
+    "manual synonym substitution": {
+     "precision": 0.9389915183959275,
+     "recall": 0.770554016175353,
+     "granularity": 1.1418918918918919,
+     "plagdet": 0.7703029706206654,
+     "n_cases": 169,
+     "n_dets": 179
+    },
+    "none": {
+     "precision": 0.9104772020761409,
+     "recall": 0.9961195629457912,
+     "granularity": 1.0043103448275863,
+     "plagdet": 0.9484291627929505,
+     "n_cases": 696,
+     "n_dets": 761
+    },
+    "phrase shuffling": {
+     "precision": 0.9402826658972536,
+     "recall": 0.9815722572261711,
+     "granularity": 1.1701030927835052,
+     "plagdet": 0.8592907661860035,
+     "n_cases": 194,
+     "n_dets": 239
+    },
+    "word shuffling": {
+     "precision": 0.125,
+     "recall": 0.0005060057753889968,
+     "granularity": 1.0,
+     "plagdet": 0.001007931397909688,
+     "n_cases": 644,
+     "n_dets": 16
+    }
+   },
+   "full_bm25": {
+    "precision": 0.8528785132580076,
+    "recall": 0.5567237764311121,
+    "granularity": 1.058645096056623,
+    "plagdet": 0.6467250839312327,
+    "n_cases": 1725,
+    "n_dets": 1218
+   },
+   "full_bm25_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.9229424378479469,
+     "recall": 0.48530590623673775,
+     "granularity": 1.0666666666666667,
+     "plagdet": 0.6073897596636078,
+     "n_cases": 22,
+     "n_dets": 17
+    },
+    "manual synonym substitution": {
+     "precision": 0.9397559731296812,
+     "recall": 0.7501293428787146,
+     "granularity": 1.1458333333333333,
+     "plagdet": 0.7573986352189009,
+     "n_cases": 169,
+     "n_dets": 175
+    },
+    "none": {
+     "precision": 0.9082844983313093,
+     "recall": 0.934671386722294,
+     "granularity": 1.004594180704441,
+     "plagdet": 0.9182494530529047,
+     "n_cases": 696,
+     "n_dets": 716
+    },
+    "phrase shuffling": {
+     "precision": 0.9378500527360291,
+     "recall": 0.8868184153705684,
+     "granularity": 1.1885714285714286,
+     "plagdet": 0.8067514268211575,
+     "n_cases": 194,
+     "n_dets": 220
+    },
+    "word shuffling": {
+     "precision": 0.125,
+     "recall": 0.0005060057753889968,
+     "granularity": 1.0,
+     "plagdet": 0.001007931397909688,
+     "n_cases": 644,
+     "n_dets": 16
+    }
+   },
+   "full_dense": {
+    "precision": 0.8528226946330683,
+    "recall": 0.4752156273664787,
+    "granularity": 1.0677764565992867,
+    "plagdet": 0.5823369178335663,
+    "n_cases": 1725,
+    "n_dets": 1044
+   },
+   "full_dense_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.9229424378479469,
+     "recall": 0.48530590623673775,
+     "granularity": 1.0666666666666667,
+     "plagdet": 0.6073897596636078,
+     "n_cases": 22,
+     "n_dets": 17
+    },
+    "manual synonym substitution": {
+     "precision": 0.929064962823009,
+     "recall": 0.6177405081512275,
+     "granularity": 1.1810344827586208,
+     "plagdet": 0.659612809139538,
+     "n_cases": 169,
+     "n_dets": 147
+    },
+    "none": {
+     "precision": 0.9027253095706657,
+     "recall": 0.8307314556506303,
+     "granularity": 1.0051724137931035,
+     "plagdet": 0.8620212174452788,
+     "n_cases": 696,
+     "n_dets": 640
+    },
+    "phrase shuffling": {
+     "precision": 0.9425007386505937,
+     "recall": 0.6502944357743342,
+     "granularity": 1.25,
+     "plagdet": 0.657815010989671,
+     "n_cases": 194,
+     "n_dets": 168
+    },
+    "word shuffling": {
+     "precision": 0.14285714285714285,
+     "recall": 0.0005060057753889968,
+     "granularity": 1.0,
+     "plagdet": 0.0010084396168860657,
+     "n_cases": 644,
+     "n_dets": 14
+    }
+   },
+   "full_hybrid": {
+    "precision": 0.849617478315206,
+    "recall": 0.5353330397674753,
+    "granularity": 1.0610526315789475,
+    "plagdet": 0.6295064099311491,
+    "n_cases": 1725,
+    "n_dets": 1177
+   },
+   "full_hybrid_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.9229424378479469,
+     "recall": 0.48530590623673775,
+     "granularity": 1.0666666666666667,
+     "plagdet": 0.6073897596636078,
+     "n_cases": 22,
+     "n_dets": 17
+    },
+    "manual synonym substitution": {
+     "precision": 0.9368700317227198,
+     "recall": 0.7138999336335229,
+     "granularity": 1.1544117647058822,
+     "plagdet": 0.731808035643347,
+     "n_cases": 169,
+     "n_dets": 167
+    },
+    "none": {
+     "precision": 0.9069963687982411,
+     "recall": 0.9175681986283148,
+     "granularity": 1.0046801872074882,
+     "plagdet": 0.9091857931392514,
+     "n_cases": 696,
+     "n_dets": 704
+    },
+    "phrase shuffling": {
+     "precision": 0.9319751820991362,
+     "recall": 0.789537839757544,
+     "granularity": 1.2115384615384615,
+     "plagdet": 0.7465732119128193,
+     "n_cases": 194,
+     "n_dets": 201
+    },
+    "word shuffling": {
+     "precision": 0.125,
+     "recall": 0.0005060057753889968,
+     "granularity": 1.0,
+     "plagdet": 0.001007931397909688,
+     "n_cases": 644,
+     "n_dets": 16
+    }
+   }
+  },
+  "embedding-e5": {
+   "pairs_given": {
+    "precision": 0.9624996327630652,
+    "recall": 0.7969983896430858,
+    "granularity": 1.2810880829015545,
+    "plagdet": 0.7329151167452036,
+    "n_cases": 1725,
+    "n_dets": 2020
+   },
+   "pairs_given_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.7833907300628311,
+     "recall": 0.6518956277964328,
+     "granularity": 1.0588235294117647,
+     "plagdet": 0.6830542085218548,
+     "n_cases": 22,
+     "n_dets": 21
+    },
+    "manual synonym substitution": {
+     "precision": 0.9755307855626326,
+     "recall": 0.9492240412295161,
+     "granularity": 1.0060240963855422,
+     "plagdet": 0.9580407613193797,
+     "n_cases": 169,
+     "n_dets": 170
+    },
+    "none": {
+     "precision": 0.9639675081673843,
+     "recall": 0.9892630370523502,
+     "granularity": 1.0043103448275863,
+     "plagdet": 0.9734280954325503,
+     "n_cases": 696,
+     "n_dets": 720
+    },
+    "phrase shuffling": {
+     "precision": 0.8864377274574786,
+     "recall": 0.385080582363674,
+     "granularity": 1.233009708737864,
+     "plagdet": 0.46326311018707134,
+     "n_cases": 194,
+     "n_dets": 132
+    },
+    "word shuffling": {
+     "precision": 0.9732767997948012,
+     "recall": 0.6783058207888584,
+     "granularity": 1.7206405693950177,
+     "plagdet": 0.5536566783941235,
+     "n_cases": 644,
+     "n_dets": 977
+    }
+   },
+   "full_bm25": {
+    "precision": 0.9279589567388594,
+    "recall": 0.7395560549561758,
+    "granularity": 1.2986741102581996,
+    "plagdet": 0.6854704311898199,
+    "n_cases": 1725,
+    "n_dets": 1973
+   },
+   "full_bm25_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.7833907300628311,
+     "recall": 0.6518956277964328,
+     "granularity": 1.0588235294117647,
+     "plagdet": 0.6830542085218548,
+     "n_cases": 22,
+     "n_dets": 21
+    },
+    "manual synonym substitution": {
+     "precision": 0.9740014596602972,
+     "recall": 0.8909398296458173,
+     "granularity": 1.0064102564102564,
+     "plagdet": 0.9263443384558058,
+     "n_cases": 169,
+     "n_dets": 160
+    },
+    "none": {
+     "precision": 0.9616788860864354,
+     "recall": 0.9282186069636,
+     "granularity": 1.004594180704441,
+     "plagdet": 0.9415358701426253,
+     "n_cases": 696,
+     "n_dets": 677
+    },
+    "phrase shuffling": {
+     "precision": 0.8911699969740983,
+     "recall": 0.35211424822779186,
+     "granularity": 1.25,
+     "plagdet": 0.43146512628165545,
+     "n_cases": 194,
+     "n_dets": 125
+    },
+    "word shuffling": {
+     "precision": 0.9751019883204826,
+     "recall": 0.6156418403336668,
+     "granularity": 1.7808219178082192,
+     "plagdet": 0.5115232301039506,
+     "n_cases": 644,
+     "n_dets": 919
+    }
+   },
+   "full_dense": {
+    "precision": 0.9192509400557164,
+    "recall": 0.6256443794052203,
+    "granularity": 1.3451109285127363,
+    "plagdet": 0.6054926506749647,
+    "n_cases": 1725,
+    "n_dets": 1753
+   },
+   "full_dense_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.7833907300628311,
+     "recall": 0.6518956277964328,
+     "granularity": 1.0588235294117647,
+     "plagdet": 0.6830542085218548,
+     "n_cases": 22,
+     "n_dets": 21
+    },
+    "manual synonym substitution": {
+     "precision": 0.9659035536528489,
+     "recall": 0.6808762902144692,
+     "granularity": 1.0084745762711864,
+     "plagdet": 0.793880606742743,
+     "n_cases": 169,
+     "n_dets": 122
+    },
+    "none": {
+     "precision": 0.9586345039477889,
+     "recall": 0.8241847270189463,
+     "granularity": 1.0051724137931035,
+     "plagdet": 0.883049408944504,
+     "n_cases": 696,
+     "n_dets": 603
+    },
+    "phrase shuffling": {
+     "precision": 0.9098649433793612,
+     "recall": 0.2912047207324805,
+     "granularity": 1.2926829268292683,
+     "plagdet": 0.36857818063927517,
+     "n_cases": 194,
+     "n_dets": 109
+    },
+    "word shuffling": {
+     "precision": 0.97432834875985,
+     "recall": 0.4964293040201095,
+     "granularity": 1.930952380952381,
+     "plagdet": 0.4239712137936623,
+     "n_cases": 644,
+     "n_dets": 821
+    }
+   },
+   "full_hybrid": {
+    "precision": 0.9224174091158668,
+    "recall": 0.7116267899440695,
+    "granularity": 1.3110949963741843,
+    "plagdet": 0.6647706065967138,
+    "n_cases": 1725,
+    "n_dets": 1929
+   },
+   "full_hybrid_by_obfuscation": {
+    "manual paraphrasing": {
+     "precision": 0.7833907300628311,
+     "recall": 0.6518956277964328,
+     "granularity": 1.0588235294117647,
+     "plagdet": 0.6830542085218548,
+     "n_cases": 22,
+     "n_dets": 21
+    },
+    "manual synonym substitution": {
+     "precision": 0.9718934699030239,
+     "recall": 0.8258175381430595,
+     "granularity": 1.0069444444444444,
+     "plagdet": 0.8884776917524261,
+     "n_cases": 169,
+     "n_dets": 148
+    },
+    "none": {
+     "precision": 0.9624346474104167,
+     "recall": 0.9110514602963837,
+     "granularity": 1.0046801872074882,
+     "plagdet": 0.9328926182524252,
+     "n_cases": 696,
+     "n_dets": 664
+    },
+    "phrase shuffling": {
+     "precision": 0.8906831744002758,
+     "recall": 0.3295765314331364,
+     "granularity": 1.2666666666666666,
+     "plagdet": 0.4075347842932259,
+     "n_cases": 194,
+     "n_dets": 119
+    },
+    "word shuffling": {
+     "precision": 0.9754507139211945,
+     "recall": 0.5832634804837109,
+     "granularity": 1.8213552361396304,
+     "plagdet": 0.48785337038776755,
+     "n_cases": 644,
+     "n_dets": 896
+    }
+   }
+  }
+ },
+ "align_config_per_fold": {
+  "sentence-overlap": [
+   {
+    "theta": 0.3,
+    "max_gap": 600
+   },
+   {
+    "theta": 0.3,
+    "max_gap": 600
+   },
+   {
+    "theta": 0.3,
+    "max_gap": 600
+   },
+   {
+    "theta": 0.3,
+    "max_gap": 600
+   },
+   {
+    "theta": 0.3,
+    "max_gap": 600
+   }
+  ],
+  "ngram": [
+   {
+    "n": 3,
+    "max_gap": 150,
+    "min_seeds": 5
+   },
+   {
+    "n": 3,
+    "max_gap": 150,
+    "min_seeds": 5
+   },
+   {
+    "n": 3,
+    "max_gap": 150,
+    "min_seeds": 5
+   },
+   {
+    "n": 3,
+    "max_gap": 150,
+    "min_seeds": 5
+   },
+   {
+    "n": 3,
+    "max_gap": 150,
+    "min_seeds": 5
+   }
+  ],
+  "embedding-e5": [
+   {
+    "tau": 0.94,
+    "max_gap": 600
+   },
+   {
+    "tau": 0.94,
+    "max_gap": 600
+   },
+   {
+    "tau": 0.94,
+    "max_gap": 600
+   },
+   {
+    "tau": 0.94,
+    "max_gap": 600
+   },
+   {
+    "tau": 0.94,
+    "max_gap": 600
+   }
+  ]
+ }
+}

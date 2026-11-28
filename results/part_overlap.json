@@ -1,0 +1,20 @@
+{
+ "train": {
+  "suspicious": 607,
+  "sources": 567,
+  "cases": 1725
+ },
+ "test": {
+  "suspicious": 601,
+  "sources": 570,
+  "cases": 1727
+ },
+ "identical_suspicious": 0,
+ "test_sources_identical_to_a_training_source": 75,
+ "test_sources_sharing_90pct_with_one_training_source": 82,
+ "test_suspicious_mean_share_in_training_sources": 0.8341884003499291,
+ "test_suspicious_with_half_their_text_in_training_part": 584,
+ "test_cases_whose_source_passage_is_in_training_sources": 179,
+ "test_suspicious_sharing_half_with_another_of_the_part": 577,
+ "train_suspicious_sharing_half_with_another_of_the_part": 583
+}
