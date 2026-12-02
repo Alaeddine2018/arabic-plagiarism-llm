@@ -1,0 +1,199 @@
+{
+ "units": 3000,
+ "positives": 859,
+ "lexical": 0.9411,
+ "models": {
+  "allam": {
+   "ar1": {
+    "both": {
+     "alone": 0.9108,
+     "with_lexical": 0.9547
+    },
+    "ar": {
+     "alone": 0.9108,
+     "with_lexical": 0.9547
+    },
+    "en": {
+     "alone": 0.9083,
+     "with_lexical": 0.9545
+    }
+   },
+   "ar2": {
+    "both": {
+     "alone": 0.9108,
+     "with_lexical": 0.9525
+    },
+    "ar": {
+     "alone": 0.9108,
+     "with_lexical": 0.9524
+    },
+    "en": {
+     "alone": 0.9105,
+     "with_lexical": 0.9521
+    }
+   },
+   "en": {
+    "both": {
+     "alone": 0.9329,
+     "with_lexical": 0.9623
+    },
+    "ar": {
+     "alone": 0.9082,
+     "with_lexical": 0.9531
+    },
+    "en": {
+     "alone": 0.9331,
+     "with_lexical": 0.9623
+    }
+   },
+   "paper_scores": {
+    "auc": 0.91,
+    "pearson_with_ar1_both": 0.9993
+   }
+  },
+  "qwen": {
+   "ar1": {
+    "both": {
+     "alone": 0.9371,
+     "with_lexical": 0.9646
+    },
+    "ar": {
+     "alone": 0.9371,
+     "with_lexical": 0.9646
+    },
+    "en": {
+     "alone": 0.918,
+     "with_lexical": 0.9562
+    }
+   },
+   "ar2": {
+    "both": {
+     "alone": 0.9432,
+     "with_lexical": 0.9674
+    },
+    "ar": {
+     "alone": 0.9432,
+     "with_lexical": 0.9674
+    },
+    "en": {
+     "alone": 0.93,
+     "with_lexical": 0.962
+    }
+   },
+   "en": {
+    "both": {
+     "alone": 0.8735,
+     "with_lexical": 0.9353
+    },
+    "ar": {
+     "alone": 0.9473,
+     "with_lexical": 0.9706
+    },
+    "en": {
+     "alone": 0.9291,
+     "with_lexical": 0.959
+    }
+   },
+   "paper_scores": {
+    "auc": 0.9365,
+    "pearson_with_ar1_both": 0.998
+   }
+  },
+  "llama": {
+   "ar1": {
+    "both": {
+     "alone": 0.7808,
+     "with_lexical": 0.9352
+    },
+    "ar": {
+     "alone": 0.7808,
+     "with_lexical": 0.9351
+    },
+    "en": {
+     "alone": 0.7716,
+     "with_lexical": 0.9342
+    }
+   },
+   "ar2": {
+    "both": {
+     "alone": 0.7545,
+     "with_lexical": 0.9123
+    },
+    "ar": {
+     "alone": 0.754,
+     "with_lexical": 0.9121
+    },
+    "en": {
+     "alone": 0.7545,
+     "with_lexical": 0.9158
+    }
+   },
+   "en": {
+    "both": {
+     "alone": 0.8616,
+     "with_lexical": 0.9465
+    },
+    "ar": {
+     "alone": 0.8623,
+     "with_lexical": 0.9456
+    },
+    "en": {
+     "alone": 0.8761,
+     "with_lexical": 0.951
+    }
+   },
+   "paper_scores": {
+    "auc": 0.7802,
+    "pearson_with_ar1_both": 0.996
+   }
+  },
+  "jais": {
+   "ar1": {
+    "both": {
+     "alone": 0.6021,
+     "with_lexical": 0.8535
+    },
+    "ar": {
+     "alone": 0.6017,
+     "with_lexical": 0.8541
+    },
+    "en": {
+     "alone": 0.5744,
+     "with_lexical": 0.8375
+    }
+   },
+   "ar2": {
+    "both": {
+     "alone": 0.6518,
+     "with_lexical": 0.8684
+    },
+    "ar": {
+     "alone": 0.6389,
+     "with_lexical": 0.8632
+    },
+    "en": {
+     "alone": 0.651,
+     "with_lexical": 0.8689
+    }
+   },
+   "en": {
+    "both": {
+     "alone": 0.6631,
+     "with_lexical": 0.882
+    },
+    "ar": {
+     "alone": 0.6346,
+     "with_lexical": 0.865
+    },
+    "en": {
+     "alone": 0.6902,
+     "with_lexical": 0.8978
+    }
+   },
+   "paper_scores": {
+    "auc": 0.6021,
+    "pearson_with_ar1_both": NaN
+   }
+  }
+ }
+}

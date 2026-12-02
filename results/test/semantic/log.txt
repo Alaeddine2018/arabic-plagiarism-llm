@@ -1,0 +1,7 @@
+
+gate: Omartificial-Intelligence-Space/GATE-AraBert-v1, 36146 units, 103s, mean 0.391
+
+bgem3: BAAI/bge-m3, 36146 units, 427s, mean 0.510
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+rerank: BAAI/bge-reranker-v2-m3, 36146 units, 436s, mean -3.987

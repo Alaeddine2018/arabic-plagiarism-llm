@@ -1,0 +1,597 @@
+{
+ "distractors": {
+  "base": 100000,
+  "near_duplicates": 1411,
+  "topical": 4406,
+  "extra_scanned": 134632
+ },
+ "retrieval": {
+  "base": {
+   "passages": 407513,
+   "bm25": {
+    "config_per_fold": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "pair_recall": 0.9192339716902581,
+    "pair_precision": 0.6463700234192038,
+    "avg_candidates": 2.841930116472546,
+    "case_recall_by_obfuscation": {
+     "none": 0.9626436781609196,
+     "phrase shuffling": 0.9555555555555556,
+     "manual synonym substitution": 0.9171597633136095,
+     "word shuffling": 0.9227272727272727,
+     "manual paraphrasing": 1.0
+    }
+   },
+   "dense": {
+    "config_per_fold": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "pair_recall": 0.7393838467943381,
+    "pair_precision": 0.47158789166224113,
+    "avg_candidates": 3.1331114808652245,
+    "case_recall_by_obfuscation": {
+     "none": 0.8649425287356322,
+     "phrase shuffling": 0.7444444444444445,
+     "manual synonym substitution": 0.7100591715976331,
+     "word shuffling": 0.7681818181818182,
+     "manual paraphrasing": 0.9090909090909091
+    }
+   },
+   "hybrid": {
+    "config_per_fold": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "pair_recall": 0.8509575353871773,
+    "pair_precision": 0.5897287939988459,
+    "avg_candidates": 2.8835274542429286,
+    "case_recall_by_obfuscation": {
+     "none": 0.9267241379310345,
+     "phrase shuffling": 0.8944444444444445,
+     "manual synonym substitution": 0.8224852071005917,
+     "word shuffling": 0.8666666666666667,
+     "manual paraphrasing": 0.9545454545454546
+    }
+   }
+  },
+  "near-dup": {
+   "passages": 414256,
+   "bm25": {
+    "config_per_fold": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "pair_recall": 0.9159034138218152,
+    "pair_precision": 0.6610576923076923,
+    "avg_candidates": 2.7687188019966724,
+    "case_recall_by_obfuscation": {
+     "none": 0.9626436781609196,
+     "phrase shuffling": 0.9555555555555556,
+     "manual synonym substitution": 0.9171597633136095,
+     "word shuffling": 0.9196969696969697,
+     "manual paraphrasing": 0.9090909090909091
+    }
+   },
+   "dense": {
+    "config_per_fold": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "pair_recall": 0.7310574521232306,
+    "pair_precision": 0.4803063457330416,
+    "avg_candidates": 3.0415973377703827,
+    "case_recall_by_obfuscation": {
+     "none": 0.8591954022988506,
+     "phrase shuffling": 0.7444444444444445,
+     "manual synonym substitution": 0.7041420118343196,
+     "word shuffling": 0.7606060606060606,
+     "manual paraphrasing": 0.8181818181818182
+    }
+   },
+   "hybrid": {
+    "config_per_fold": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "pair_recall": 0.8476269775187344,
+    "pair_precision": 0.6052318668252081,
+    "avg_candidates": 2.798668885191348,
+    "case_recall_by_obfuscation": {
+     "none": 0.9238505747126436,
+     "phrase shuffling": 0.8944444444444445,
+     "manual synonym substitution": 0.8224852071005917,
+     "word shuffling": 0.8651515151515151,
+     "manual paraphrasing": 0.8636363636363636
+    }
+   }
+  },
+  "topical": {
+   "passages": 431109,
+   "bm25": {
+    "config_per_fold": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "pair_recall": 0.9217318900915903,
+    "pair_precision": 0.672539489671932,
+    "avg_candidates": 2.7387687188019965,
+    "case_recall_by_obfuscation": {
+     "none": 0.9683908045977011,
+     "phrase shuffling": 0.9722222222222222,
+     "manual synonym substitution": 0.9053254437869822,
+     "word shuffling": 0.9196969696969697,
+     "manual paraphrasing": 1.0
+    }
+   },
+   "dense": {
+    "config_per_fold": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "pair_recall": 0.7443796835970025,
+    "pair_precision": 0.49972051425377306,
+    "avg_candidates": 2.9767054908485857,
+    "case_recall_by_obfuscation": {
+     "none": 0.8692528735632183,
+     "phrase shuffling": 0.7444444444444445,
+     "manual synonym substitution": 0.727810650887574,
+     "word shuffling": 0.7666666666666667,
+     "manual paraphrasing": 0.9090909090909091
+    }
+   },
+   "hybrid": {
+    "config_per_fold": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "pair_recall": 0.8542880932556203,
+    "pair_precision": 0.6225728155339806,
+    "avg_candidates": 2.742096505823627,
+    "case_recall_by_obfuscation": {
+     "none": 0.9267241379310345,
+     "phrase shuffling": 0.9111111111111111,
+     "manual synonym substitution": 0.8224852071005917,
+     "word shuffling": 0.8712121212121212,
+     "manual paraphrasing": 0.9090909090909091
+    }
+   }
+  },
+  "all": {
+   "passages": 437852,
+   "bm25": {
+    "config_per_fold": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "pair_recall": 0.9184013322231473,
+    "pair_precision": 0.6859452736318408,
+    "avg_candidates": 2.675540765391015,
+    "case_recall_by_obfuscation": {
+     "none": 0.9683908045977011,
+     "phrase shuffling": 0.9666666666666667,
+     "manual synonym substitution": 0.9053254437869822,
+     "word shuffling": 0.9181818181818182,
+     "manual paraphrasing": 0.9090909090909091
+    }
+   },
+   "dense": {
+    "config_per_fold": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "pair_recall": 0.7285595337218984,
+    "pair_precision": 0.5153121319199058,
+    "avg_candidates": 2.825291181364393,
+    "case_recall_by_obfuscation": {
+     "none": 0.8649425287356322,
+     "phrase shuffling": 0.7333333333333333,
+     "manual synonym substitution": 0.6982248520710059,
+     "word shuffling": 0.7545454545454545,
+     "manual paraphrasing": 0.8181818181818182
+    }
+   },
+   "hybrid": {
+    "config_per_fold": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "pair_recall": 0.8492922564529559,
+    "pair_precision": 0.6323620582765034,
+    "avg_candidates": 2.6838602329450914,
+    "case_recall_by_obfuscation": {
+     "none": 0.9238505747126436,
+     "phrase shuffling": 0.9055555555555556,
+     "manual synonym substitution": 0.8224852071005917,
+     "word shuffling": 0.8681818181818182,
+     "manual paraphrasing": 0.8181818181818182
+    }
+   }
+  }
+ },
+ "units": {
+  "pairs": 1818,
+  "units": 36234,
+  "new_units": 88
+ },
+ "pipeline": {
+  "base": {
+   "lexical": {
+    "pairs_given": 0.8886,
+    "full_bm25": {
+     "precision": 0.8247,
+     "recall": 0.8487,
+     "granularity": 1.029,
+     "plagdet": 0.8195
+    },
+    "errors": {
+     "case_detected": 1584,
+     "case_missed_source": 99,
+     "case_units_rejected": 44,
+     "det_correct": 1604,
+     "det_wrong_pair": 181,
+     "det_true_pair_no_case": 109,
+     "cases": 1727,
+     "detections": 1894
+    }
+   },
+   "qwen+lexical": {
+    "pairs_given": 0.9129,
+    "full_bm25": {
+     "precision": 0.9036,
+     "recall": 0.8511,
+     "granularity": 1.0227,
+     "plagdet": 0.8625
+    },
+    "errors": {
+     "case_detected": 1583,
+     "case_missed_source": 99,
+     "case_units_rejected": 45,
+     "det_correct": 1593,
+     "det_wrong_pair": 87,
+     "det_true_pair_no_case": 42,
+     "cases": 1727,
+     "detections": 1722
+    }
+   }
+  },
+  "near-dup": {
+   "lexical": {
+    "pairs_given": 0.8876,
+    "full_bm25": {
+     "precision": 0.8321,
+     "recall": 0.8453,
+     "granularity": 1.0298,
+     "plagdet": 0.8212
+    },
+    "errors": {
+     "case_detected": 1579,
+     "case_missed_source": 103,
+     "case_units_rejected": 45,
+     "det_correct": 1600,
+     "det_wrong_pair": 165,
+     "det_true_pair_no_case": 109,
+     "cases": 1727,
+     "detections": 1874
+    }
+   },
+   "qwen+lexical": {
+    "pairs_given": 0.9144,
+    "full_bm25": {
+     "precision": 0.9027,
+     "recall": 0.8488,
+     "granularity": 1.0227,
+     "plagdet": 0.8609
+    },
+    "errors": {
+     "case_detected": 1585,
+     "case_missed_source": 103,
+     "case_units_rejected": 39,
+     "det_correct": 1596,
+     "det_wrong_pair": 95,
+     "det_true_pair_no_case": 38,
+     "cases": 1727,
+     "detections": 1729
+    }
+   }
+  },
+  "topical": {
+   "lexical": {
+    "pairs_given": 0.8863,
+    "full_bm25": {
+     "precision": 0.8234,
+     "recall": 0.8542,
+     "granularity": 1.0309,
+     "plagdet": 0.8203
+    },
+    "errors": {
+     "case_detected": 1587,
+     "case_missed_source": 96,
+     "case_units_rejected": 44,
+     "det_correct": 1610,
+     "det_wrong_pair": 173,
+     "det_true_pair_no_case": 121,
+     "cases": 1727,
+     "detections": 1904
+    }
+   },
+   "qwen+lexical": {
+    "pairs_given": 0.915,
+    "full_bm25": {
+     "precision": 0.889,
+     "recall": 0.8567,
+     "granularity": 1.0232,
+     "plagdet": 0.8583
+    },
+    "errors": {
+     "case_detected": 1595,
+     "case_missed_source": 96,
+     "case_units_rejected": 36,
+     "det_correct": 1607,
+     "det_wrong_pair": 116,
+     "det_true_pair_no_case": 42,
+     "cases": 1727,
+     "detections": 1765
+    }
+   }
+  },
+  "all": {
+   "lexical": {
+    "pairs_given": 0.8822,
+    "full_bm25": {
+     "precision": 0.8365,
+     "recall": 0.8394,
+     "granularity": 1.0274,
+     "plagdet": 0.8218
+    },
+    "errors": {
+     "case_detected": 1569,
+     "case_missed_source": 100,
+     "case_units_rejected": 58,
+     "det_correct": 1586,
+     "det_true_pair_no_case": 115,
+     "det_wrong_pair": 148,
+     "cases": 1727,
+     "detections": 1849
+    }
+   },
+   "qwen+lexical": {
+    "pairs_given": 0.9125,
+    "full_bm25": {
+     "precision": 0.8955,
+     "recall": 0.8554,
+     "granularity": 1.0251,
+     "plagdet": 0.8595
+    },
+    "errors": {
+     "case_detected": 1592,
+     "case_missed_source": 100,
+     "case_units_rejected": 35,
+     "det_correct": 1606,
+     "det_wrong_pair": 96,
+     "det_true_pair_no_case": 49,
+     "cases": 1727,
+     "detections": 1751
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,277 @@
+{
+ "part": "test",
+ "unit_auc": {
+  "lexical": 0.9385,
+  "allam": 0.9026,
+  "qwen": 0.9401,
+  "bgem3": 0.8972,
+  "gate": 0.8909,
+  "rerank": 0.9397
+ },
+ "systems": {
+  "lexical": {
+   "pairs_given": {
+    "precision": 0.9121,
+    "recall": 0.9002,
+    "granularity": 1.0274,
+    "plagdet": 0.8887
+   },
+   "full_bm25": {
+    "precision": 0.8247,
+    "recall": 0.8489,
+    "granularity": 1.029,
+    "plagdet": 0.8196
+   }
+  },
+  "allam": {
+   "pairs_given": {
+    "precision": 0.8674,
+    "recall": 0.8316,
+    "granularity": 1.0564,
+    "plagdet": 0.8164
+   },
+   "full_bm25": {
+    "precision": 0.6338,
+    "recall": 0.7836,
+    "granularity": 1.0598,
+    "plagdet": 0.6722
+   }
+  },
+  "qwen": {
+   "pairs_given": {
+    "precision": 0.8719,
+    "recall": 0.8896,
+    "granularity": 1.0548,
+    "plagdet": 0.8476
+   },
+   "full_bm25": {
+    "precision": 0.6943,
+    "recall": 0.8383,
+    "granularity": 1.058,
+    "plagdet": 0.7294
+   }
+  },
+  "bgem3": {
+   "pairs_given": {
+    "precision": 0.8359,
+    "recall": 0.8434,
+    "granularity": 1.0464,
+    "plagdet": 0.8127
+   },
+   "full_bm25": {
+    "precision": 0.5801,
+    "recall": 0.7994,
+    "granularity": 1.0489,
+    "plagdet": 0.6496
+   }
+  },
+  "gate": {
+   "pairs_given": {
+    "precision": 0.8288,
+    "recall": 0.8334,
+    "granularity": 1.0514,
+    "plagdet": 0.8017
+   },
+   "full_bm25": {
+    "precision": 0.5814,
+    "recall": 0.7896,
+    "granularity": 1.0543,
+    "plagdet": 0.6448
+   }
+  },
+  "rerank": {
+   "pairs_given": {
+    "precision": 0.9084,
+    "recall": 0.8777,
+    "granularity": 1.0551,
+    "plagdet": 0.8591
+   },
+   "full_bm25": {
+    "precision": 0.6938,
+    "recall": 0.8265,
+    "granularity": 1.0583,
+    "plagdet": 0.7243
+   }
+  },
+  "allam+lexical": {
+   "pairs_given": {
+    "precision": 0.9446,
+    "recall": 0.8988,
+    "granularity": 1.0323,
+    "plagdet": 0.9003
+   },
+   "full_bm25": {
+    "precision": 0.8435,
+    "recall": 0.8472,
+    "granularity": 1.0342,
+    "plagdet": 0.8251
+   }
+  },
+  "qwen+lexical": {
+   "pairs_given": {
+    "precision": 0.9527,
+    "recall": 0.9026,
+    "granularity": 1.0215,
+    "plagdet": 0.9129
+   },
+   "full_bm25": {
+    "precision": 0.9036,
+    "recall": 0.8511,
+    "granularity": 1.0227,
+    "plagdet": 0.8625
+   }
+  },
+  "bgem3+lexical": {
+   "pairs_given": {
+    "precision": 0.9413,
+    "recall": 0.9111,
+    "granularity": 1.0248,
+    "plagdet": 0.9097
+   },
+   "full_bm25": {
+    "precision": 0.8229,
+    "recall": 0.859,
+    "granularity": 1.0263,
+    "plagdet": 0.825
+   }
+  },
+  "gate+lexical": {
+   "pairs_given": {
+    "precision": 0.9447,
+    "recall": 0.8966,
+    "granularity": 1.0333,
+    "plagdet": 0.8986
+   },
+   "full_bm25": {
+    "precision": 0.8562,
+    "recall": 0.8459,
+    "granularity": 1.0352,
+    "plagdet": 0.8301
+   }
+  },
+  "rerank+lexical": {
+   "pairs_given": {
+    "precision": 0.9552,
+    "recall": 0.9053,
+    "granularity": 1.022,
+    "plagdet": 0.9152
+   },
+   "full_bm25": {
+    "precision": 0.8884,
+    "recall": 0.8537,
+    "granularity": 1.0233,
+    "plagdet": 0.8564
+   }
+  }
+ },
+ "bootstrap": {
+  "pairs_given:bgem3+lexical - lexical": {
+   "diff": 0.021,
+   "ci95": [
+    0.008,
+    0.035
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 601
+  },
+  "pairs_given:qwen+lexical - bgem3+lexical": {
+   "diff": 0.0032,
+   "ci95": [
+    -0.0045,
+    0.0104
+   ],
+   "p_two_sided": 0.389,
+   "clusters": 601
+  },
+  "pairs_given:gate+lexical - lexical": {
+   "diff": 0.0099,
+   "ci95": [
+    -0.0033,
+    0.0249
+   ],
+   "p_two_sided": 0.175,
+   "clusters": 601
+  },
+  "pairs_given:qwen+lexical - gate+lexical": {
+   "diff": 0.0143,
+   "ci95": [
+    0.0062,
+    0.0225
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 601
+  },
+  "pairs_given:rerank+lexical - lexical": {
+   "diff": 0.0265,
+   "ci95": [
+    0.0121,
+    0.0436
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 601
+  },
+  "pairs_given:qwen+lexical - rerank+lexical": {
+   "diff": -0.0022,
+   "ci95": [
+    -0.0093,
+    0.0053
+   ],
+   "p_two_sided": 0.526,
+   "clusters": 601
+  },
+  "full_bm25:bgem3+lexical - lexical": {
+   "diff": 0.0054,
+   "ci95": [
+    -0.0108,
+    0.0211
+   ],
+   "p_two_sided": 0.552,
+   "clusters": 601
+  },
+  "full_bm25:qwen+lexical - bgem3+lexical": {
+   "diff": 0.0375,
+   "ci95": [
+    0.0256,
+    0.051
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 601
+  },
+  "full_bm25:gate+lexical - lexical": {
+   "diff": 0.0105,
+   "ci95": [
+    -0.0063,
+    0.0274
+   ],
+   "p_two_sided": 0.248,
+   "clusters": 601
+  },
+  "full_bm25:qwen+lexical - gate+lexical": {
+   "diff": 0.0324,
+   "ci95": [
+    0.0222,
+    0.0433
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 601
+  },
+  "full_bm25:rerank+lexical - lexical": {
+   "diff": 0.0368,
+   "ci95": [
+    0.0187,
+    0.0557
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 601
+  },
+  "full_bm25:qwen+lexical - rerank+lexical": {
+   "diff": 0.0061,
+   "ci95": [
+    -0.0031,
+    0.0154
+   ],
+   "p_two_sided": 0.187,
+   "clusters": 601
+  }
+ }
+}

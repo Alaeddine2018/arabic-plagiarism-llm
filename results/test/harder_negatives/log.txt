@@ -1,0 +1,27 @@
+17:58:31 distractors: base 100000, near-duplicates 1411, topical 4406 (from 134632)
+
+18:36:12 base      bm25   pair recall 0.919 precision 0.646 candidates 2.84
+18:36:15 base      dense  pair recall 0.739 precision 0.472 candidates 3.13
+18:36:19 base      hybrid pair recall 0.851 precision 0.590 candidates 2.88
+18:48:04 near-dup  bm25   pair recall 0.916 precision 0.661 candidates 2.77
+18:48:08 near-dup  dense  pair recall 0.731 precision 0.480 candidates 3.04
+18:48:12 near-dup  hybrid pair recall 0.848 precision 0.605 candidates 2.80
+19:00:41 topical   bm25   pair recall 0.922 precision 0.673 candidates 2.74
+19:00:45 topical   dense  pair recall 0.744 precision 0.500 candidates 2.98
+19:00:49 topical   hybrid pair recall 0.854 precision 0.623 candidates 2.74
+19:13:24 all       bm25   pair recall 0.918 precision 0.686 candidates 2.68
+19:13:28 all       dense  pair recall 0.729 precision 0.515 candidates 2.83
+19:13:32 all       hybrid pair recall 0.849 precision 0.632 candidates 2.68
+19:15:01 1818 pairs, 36234 units, 88 not scored before
+
+
+19:17:07 qwen: Qwen/Qwen2.5-7B-Instruct on 2 GPU(s), yes ids [7414, 9454, 9693, 50243, 133206], no ids [2152, 2308, 2753, 80970, 128259], chat template True
+19:17:44 base      lexical       pairs given 0.889 full 0.820  {'case_detected': 1584, 'case_missed_source': 99, 'case_units_rejected': 44, 'det_correct': 1604, 'det_wrong_pair': 181, 'det_true_pair_no_case': 109, 'cases': 1727, 'detections': 1894}
+19:18:01 base      qwen+lexical  pairs given 0.913 full 0.862  {'case_detected': 1583, 'case_missed_source': 99, 'case_units_rejected': 45, 'det_correct': 1593, 'det_wrong_pair': 87, 'det_true_pair_no_case': 42, 'cases': 1727, 'detections': 1722}
+19:18:13 near-dup  lexical       pairs given 0.888 full 0.821  {'case_detected': 1579, 'case_missed_source': 103, 'case_units_rejected': 45, 'det_correct': 1600, 'det_wrong_pair': 165, 'det_true_pair_no_case': 109, 'cases': 1727, 'detections': 1874}
+19:18:32 near-dup  qwen+lexical  pairs given 0.914 full 0.861  {'case_detected': 1585, 'case_missed_source': 103, 'case_units_rejected': 39, 'det_correct': 1596, 'det_wrong_pair': 95, 'det_true_pair_no_case': 38, 'cases': 1727, 'detections': 1729}
+19:18:44 topical   lexical       pairs given 0.886 full 0.820  {'case_detected': 1587, 'case_missed_source': 96, 'case_units_rejected': 44, 'det_correct': 1610, 'det_wrong_pair': 173, 'det_true_pair_no_case': 121, 'cases': 1727, 'detections': 1904}
+19:19:03 topical   qwen+lexical  pairs given 0.915 full 0.858  {'case_detected': 1595, 'case_missed_source': 96, 'case_units_rejected': 36, 'det_correct': 1607, 'det_wrong_pair': 116, 'det_true_pair_no_case': 42, 'cases': 1727, 'detections': 1765}
+19:19:15 all       lexical       pairs given 0.882 full 0.822  {'case_detected': 1569, 'case_missed_source': 100, 'case_units_rejected': 58, 'det_correct': 1586, 'det_true_pair_no_case': 115, 'det_wrong_pair': 148, 'cases': 1727, 'detections': 1849}
+19:19:32 all       qwen+lexical  pairs given 0.913 full 0.860  {'case_detected': 1592, 'case_missed_source': 100, 'case_units_rejected': 35, 'det_correct': 1606, 'det_wrong_pair': 96, 'det_true_pair_no_case': 49, 'cases': 1727, 'detections': 1751}
+19:19:32 done

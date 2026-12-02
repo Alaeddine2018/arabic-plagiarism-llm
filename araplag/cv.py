@@ -67,3 +67,42 @@ def evaluate(units, keys, scores, cases, F, true_pairs, cand_pairs):
                pairs_given=plagdet(cases, given), pairs_given_by_obfuscation=by_obfuscation(cases, given),
                full_bm25=plagdet(cases, full), full_bm25_by_obfuscation=by_obfuscation(cases, full))
     return row, given, full
+
+
+def rank_in(ref, x):
+    """Rank of each value of x within the reference sample, scaled to [0, 1]; ties count one half."""
+    ref = np.sort(np.asarray(ref))
+    lo = np.searchsorted(ref, x, side="left")
+    hi = np.searchsorted(ref, x, side="right")
+    return (lo + hi) / 2 / len(ref)
+
+
+def evaluate_frozen(units, keys, llm, lex, cases, F, true_pairs, cand_pairs):
+    """Like evaluate(), but nothing is computed on the held-out fold before it is scored: the ranks of
+    the combination are taken within the units of the tuning folds, the threshold grid is made of
+    quantiles of the tuning units, and the chosen (threshold, gap) is then applied unchanged.
+    llm is None for the lexical score alone, lex is None for an LLM score alone."""
+    n = len(lex) if lex is not None else len(llm)
+    owner = np.full(n, None, dtype=object)
+    for p, ks in keys.items():
+        owner[ks] = p[0]
+    chosen, given, full = [], [], []
+    for f in F:
+        rest = set().union(*[g for g in F if g is not f])
+        tune = np.array([d in rest for d in owner])
+        if llm is not None and lex is not None:
+            scores = (rank_in(llm[tune], llm) + rank_in(lex[tune], lex)) / 2
+        else:
+            scores = llm if llm is not None else lex
+        qs = np.unique(np.quantile(scores[tune], np.linspace(0.02, 0.98, 33)))
+        grid = [(float(t), g) for t in qs for g in (150, 300, 600)]
+        rest_cases = subset(cases, rest)
+        rest_pairs = [p for p in true_pairs if p[0] in rest]
+        best = max(grid, key=lambda c: plagdet(rest_cases, localize(units, keys, scores, c[0], c[1], rest_pairs))["plagdet"])
+        chosen.append(best)
+        given += localize(units, keys, scores, best[0], best[1], [p for p in true_pairs if p[0] in f])
+        full += localize(units, keys, scores, best[0], best[1], [p for p in cand_pairs if p[0] in f])
+    row = dict(config_per_fold=chosen,
+               pairs_given=plagdet(cases, given), pairs_given_by_obfuscation=by_obfuscation(cases, given),
+               full_bm25=plagdet(cases, full), full_bm25_by_obfuscation=by_obfuscation(cases, full))
+    return row, given, full
