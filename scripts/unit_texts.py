@@ -47,7 +47,7 @@ def main():
     rebuilt, same = {}, 0
     with open(a.out, "w", encoding="utf-8") as f:
         for u in saved:
-            pair = tuple(u["pair"]) if not isinstance(u["pair"], str) else tuple(eval(u["pair"]))
+            pair = tuple(u["pair"])
             so, s1, ro, r1 = (int(u[k]) for k in ("so", "s1", "ro", "r1"))
             if pair not in rebuilt:
                 rebuilt[pair] = {(x["so"], x["s1"]): x for x in units_for_pair(susp[pair[0]], src[pair[1]])}

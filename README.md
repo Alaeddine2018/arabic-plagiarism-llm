@@ -63,6 +63,8 @@ scripts/
   prompt_sensitivity.py   three prompts and three verbalizers on 3,000 test units (GPU)
   prompt_sensitivity_report.py   their unit AUC
   harder_negatives.py     retrieval and the full pipeline with near duplicate and topical distractors
+notebooks/
+  revision_runs_kaggle.ipynb   the GPU runs of the revision on Kaggle (two T4 GPUs)
 results/
   part_overlap.json
   model_versions.json     revision (commit) of every model used
@@ -132,7 +134,8 @@ python scripts/revision_analyses.py --corpus $CORPUS --part test \
     --runs results/test/llm_allam_qwen results/test/llm_llama results/test/llm_jais \
     --out results/test/revision
 
-# GPU: semantic scorers, prompt check and harder distractors (test part)
+# GPU: semantic scorers, prompt check and harder distractors (test part);
+# notebooks/revision_runs_kaggle.ipynb runs all of them on Kaggle
 python scripts/unit_texts.py --corpus $CORPUS --part test --units results/test/llm_allam_qwen/units.json --out unit_texts_test.jsonl
 python scripts/semantic_scores.py --texts unit_texts_test.jsonl --out results/test/semantic
 python scripts/prompt_sensitivity.py --texts unit_texts_test.jsonl --model qwen --out results/test/prompt_sensitivity

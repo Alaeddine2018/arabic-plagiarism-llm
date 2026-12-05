@@ -18,22 +18,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from araplag.corpus import load_corpus, find_part
-
-
-def auc(y, s):
-    order = np.argsort(s, kind="mergesort")
-    r = np.empty(len(s))
-    r[order] = np.arange(1, len(s) + 1)
-    s_sorted = s[order]                      # mid ranks for ties
-    i = 0
-    while i < len(s):
-        j = i
-        while j + 1 < len(s) and s_sorted[j + 1] == s_sorted[i]:
-            j += 1
-        r[order[i:j + 1]] = (i + j + 2) / 2
-        i = j + 1
-    n1 = y.sum()
-    return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * (len(y) - n1)))
+from araplag.cv import auc
 
 
 def rank01(x):
@@ -55,7 +40,7 @@ def main():
     y = []
     for i in idx:
         u = units[i]
-        pair = tuple(u["pair"]) if not isinstance(u["pair"], str) else tuple(eval(u["pair"]))
+        pair = tuple(u["pair"])
         so, s1, ro, r1 = (int(u[k]) for k in ("so", "s1", "ro", "r1"))
         y.append(any(c["so"] < s1 and c["so"] + c["sl"] > so and c["ro"] < r1 and c["ro"] + c["rl"] > ro
                      for c in by_pair.get(pair, [])))

@@ -15,9 +15,8 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from araplag.corpus import load_corpus, find_part
-from araplag.cv import folds, evaluate_frozen
+from araplag.cv import folds, auc, evaluate_frozen
 from revision_analyses import load_run, doc_sums, bootstrap
-from prompt_sensitivity_report import auc
 
 
 def main():

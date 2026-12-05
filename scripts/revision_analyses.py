@@ -5,12 +5,12 @@
         --runs results/test/llm_allam_qwen results/test/llm_llama results/test/llm_jais \
         --out results/test/revision
 
-1. frozen      ranks and thresholds fitted on the tuning folds only, then frozen
-2. grouped     the same with folds that keep source groups and near duplicate groups together
-3. repeated    the cross-validation repeated with other fold assignments
-4. bootstrap   resampling of groups instead of documents, and the manual paraphrases alone
-5. errors      missed sources, missed windows, rejected units and wrong pairs in the full setting
-6. aligners    precision, recall and granularity by obfuscation for sentence overlap and containment
+In order:
+  ranks and thresholds fitted on the tuning folds only, then frozen, for every system
+  bootstrap of documents, source groups and near duplicate groups, and of the manual paraphrases
+  where the cases and detections of the full setting go
+  folds that keep source groups or near duplicate groups together, and repeated fold assignments
+  sentence overlap against containment, by obfuscation, under the same folds
 """
 import argparse
 import json
@@ -39,10 +39,7 @@ def load_run(path):
     saved = json.load(open(os.path.join(path, "units.json")))
     units, keys = {}, {}
     for j, u in enumerate(saved):
-        u = {k: (v if k == "pair" else float(v)) for k, v in u.items()}
-        u["pair"] = tuple(eval(u["pair"])) if isinstance(u["pair"], str) else tuple(u["pair"])
-        for k in ("so", "s1", "ro", "r1"):
-            u[k] = int(u[k])
+        u = dict(u, pair=tuple(u["pair"]))
         units.setdefault(u["pair"], []).append(u)
         keys.setdefault(u["pair"], []).append(j)
     lex = np.array([float(u["lex"]) for u in saved], dtype=np.float32)
@@ -104,7 +101,7 @@ def main():
     F0 = folds(susp)
     R = dict(part=a.part)
 
-    # ---- groups and folds
+    # groups and folds
     g_src = document_groups(susp, src, cases)
     g_dup = document_groups(susp, src, cases, near_duplicates=True)
     F_src, F_dup = grouped_folds(g_src), grouped_folds(g_dup)
@@ -121,7 +118,7 @@ def main():
                    "near_duplicate_groups": [sorted(x) for x in F_dup],
                    "group_of_document": {"source": g_src, "near_duplicate": g_dup}}, f, indent=0)
 
-    # ---- one entry per system: (run, llm scores or None)
+    # one entry per system: name, units, keys, LLM score (None for the lexical score alone), lexical score
     lexical_done = False
     systems = []
     for run in a.runs:
@@ -133,7 +130,7 @@ def main():
             systems.append((m, units, keys, s, None))
             systems.append((m + "+lexical", units, keys, s, lex))
 
-    # ---- 1. original protocol against frozen ranks and thresholds
+    # protocol of the paper against frozen ranks and thresholds
     R["frozen"], dets = {}, {}
     for name, units, keys, llm, lex in systems:
         if llm is not None and lex is not None:
@@ -150,7 +147,7 @@ def main():
         log(f"{name:16s} original {row0['pairs_given']['plagdet']:.3f} / {row0['full_bm25']['plagdet']:.3f}"
             f"   frozen {row1['pairs_given']['plagdet']:.3f} / {row1['full_bm25']['plagdet']:.3f}")
 
-    # ---- 4. bootstrap of the frozen results: documents, source groups, near duplicate groups
+    # bootstrap of the frozen results
     R["bootstrap"] = {}
     for k, setting in ((0, "pairs_given"), (1, "full_bm25")):
         base = doc_sums(cases, dets["lexical"][k], docs)
@@ -182,14 +179,14 @@ def main():
                                                       **bootstrap(x, base, pdocs, a.resamples))
     log(f"paraphrase: {R['paraphrase']}")
 
-    # ---- 5. error breakdown in the full setting
+    # where the cases and detections go in the full setting
     R["errors"] = {}
     for name in ("lexical",) + tuple(n for n in dets if n.endswith("+lexical")):
         given, full, units, keys = dets[name]
         R["errors"][name] = error_breakdown(cases, full, units, cand_pairs, true_pairs)
     log(f"errors: {R['errors']}")
 
-    # ---- 2. grouped folds, and 3. repeated fold assignments
+    # grouped folds and repeated fold assignments, for the lexical score and the best fusion
     best = max((n for n in dets if n.endswith("+lexical")), key=lambda n: R["frozen"][n]["frozen"]["full_bm25"]["plagdet"])
     R["best_fusion"] = best
     pick_sys = {n: s for n, *s in systems if n in ("lexical", best)}
@@ -225,7 +222,7 @@ def main():
                                         max=round(float(np.max(v)), 4), n=len(v)) for k, v in diffs.items()}
         log(f"repeated {label}: {R['repeated'][label]}")
 
-    # ---- 6. sentence overlap against containment, by obfuscation, under the same folds
+    # sentence overlap against containment, by obfuscation, under the same folds
     if not a.skip_aligners:
         grid = [dict(theta=t, max_gap=g) for t in (0.2, 0.3, 0.4, 0.5) for g in (150, 300, 600)]
         fn = lambda d, r, **kw: align_sentences(susp[d], src[r], **kw)

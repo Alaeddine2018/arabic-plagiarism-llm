@@ -91,7 +91,7 @@ def main():
     ap.add_argument("--n_extra", type=int, default=200000)
     ap.add_argument("--fake_wiki", default=None, help="folder of .txt files used instead of Wikipedia (code check)")
     ap.add_argument("--no_dense", action="store_true")
-    ap.add_argument("--no_llm", action="store_true", help="new units get their lexical score (code check)")
+    ap.add_argument("--no_llm", action="store_true", help="new units get their lexical score instead of an LLM score (code check)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
@@ -165,12 +165,12 @@ def main():
     with open(os.path.join(a.out, "candidates_bm25.json"), "w") as f:
         json.dump(cands_bm25, f)
 
-    # ---- units of every needed pair, with saved Qwen2.5 scores where the unit was scored before
+    # units of every needed pair; a unit scored in the paper keeps its Qwen2.5 score
     saved = json.load(open(os.path.join(a.saved, "units.json")))
     qs = np.load(os.path.join(a.saved, "scores_qwen.npy"))
     known_score = {}
     for u, s in zip(saved, qs):
-        pair = tuple(u["pair"]) if not isinstance(u["pair"], str) else tuple(eval(u["pair"]))
+        pair = tuple(u["pair"])
         known_score[(pair, int(u["so"]), int(u["s1"]))] = float(s)
     need = sorted(set(true_pairs) | {(d, r) for c in cands_bm25.values() for d, rs in c.items() for r in rs})
     all_units = {p: units_for_pair(susp[p[0]], src[p[1]]) for p in need}
@@ -193,7 +193,7 @@ def main():
             keys.setdefault(p, []).append(len(llm))
             units.setdefault(p, []).append(u)
             s = known_score.get((p, u["so"], u["s1"]), new_scores.get((p, i)))
-            llm.append(u["lex"] * 10 - 5 if s is None or s != s else s)
+            llm.append(u["lex"] if s is None or s != s else s)   # only with --no_llm
             lex.append(u["lex"])
     llm, lex = np.array(llm, dtype=np.float32), np.array(lex, dtype=np.float32)
 
