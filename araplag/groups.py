@@ -1,8 +1,8 @@
 """Groups of suspicious documents that share material, and folds that keep each group together.
 
 Two documents are in the same source group when they take text from the same source document (or
-from two sources that share at least half of their eight-word sequences). The near-duplicate groups
-also join two suspicious documents when one of them has at least half of its eight-word sequences
+from two sources that share at least half of their eight word sequences). The near duplicate groups
+also join two suspicious documents when one of them has at least half of its eight word sequences
 in the other. Documents without plagiarism cases are linked only by the second rule.
 """
 import random
@@ -26,7 +26,7 @@ class _Union:
 
 
 def _near_duplicates(texts, share=0.5):
-    """Pairs (a, b) where at least `share` of the eight-word sequences of a occur in b."""
+    """Pairs (a, b) where at least `share` of the eight word sequences of a occur in b."""
     sh = {k: shingles(v) for k, v in texts.items()}
     inv = defaultdict(set)
     for k, s in sh.items():
@@ -83,8 +83,8 @@ def grouped_folds(groups, k=5, seed=0):
 
 
 def cross_fold_overlap(susp, F, share_of=0.5):
-    """How much each held-out document shares with the documents of the other folds: the mean share
-    of its eight-word sequences found there, and the number of documents with at least `share_of`."""
+    """How much each held out document shares with the documents of the other folds: the mean share
+    of its eight word sequences found there, and the number of documents with at least `share_of`."""
     sh = {k: shingles(v) for k, v in susp.items()}
     fold_of = {d: i for i, f in enumerate(F) for d in f}
     inv = defaultdict(set)

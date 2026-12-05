@@ -111,7 +111,7 @@
     }
    }
   },
-  "near-dup": {
+  "near dup": {
    "passages": 414256,
    "bm25": {
     "config_per_fold": [
@@ -473,7 +473,7 @@
     }
    }
   },
-  "near-dup": {
+  "near dup": {
    "lexical": {
     "pairs_given": 0.8876,
     "full_bm25": {

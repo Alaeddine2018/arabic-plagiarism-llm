@@ -6,7 +6,7 @@ go through exactly the same thresholds, folds and fusion (scripts/revision_analy
 Models (no fine-tuning):
   gate    Omartificial-Intelligence-Space/GATE-AraBert-v1, Arabic sentence embeddings, cosine
   bgem3   BAAI/bge-m3, multilingual dense embeddings, cosine
-  rerank  BAAI/bge-reranker-v2-m3, cross-encoder relevance score of the pair
+  rerank  BAAI/bge-reranker-v2-m3, cross encoder relevance score of the pair
 The unit is cut at 70 words and the window at 150 words, as for the LLMs.
 """
 import argparse

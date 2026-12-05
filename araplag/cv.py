@@ -1,5 +1,5 @@
 """Five-fold cross-validation over suspicious documents: every threshold is chosen on four folds
-and applied to the fifth; the detections of the five held-out folds are pooled and scored once."""
+and applied to the fifth; the detections of the five held out folds are pooled and scored once."""
 import random
 
 import numpy as np
@@ -78,7 +78,7 @@ def rank_in(ref, x):
 
 
 def evaluate_frozen(units, keys, llm, lex, cases, F, true_pairs, cand_pairs):
-    """Like evaluate(), but nothing is computed on the held-out fold before it is scored: the ranks of
+    """Like evaluate(), but nothing is computed on the held out fold before it is scored: the ranks of
     the combination are taken within the units of the tuning folds, the threshold grid is made of
     quantiles of the tuning units, and the chosen (threshold, gap) is then applied unchanged.
     llm is None for the lexical score alone, lex is None for an LLM score alone."""

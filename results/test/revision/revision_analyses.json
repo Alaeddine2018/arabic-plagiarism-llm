@@ -45,7 +45,7 @@
     "docs": 601
    }
   },
-  "near-duplicate groups": {
+  "near duplicate groups": {
    "groups": 14,
    "largest": [
     93,
@@ -702,7 +702,7 @@
     "p_two_sided": 0.435,
     "clusters": 199
    },
-   "near-duplicate groups": {
+   "near duplicate groups": {
     "diff": 0.0116,
     "ci95": [
      -0.0094,
@@ -731,7 +731,7 @@
     "p_two_sided": 0.004,
     "clusters": 199
    },
-   "near-duplicate groups": {
+   "near duplicate groups": {
     "diff": 0.0242,
     "ci95": [
      0.0059,
@@ -760,7 +760,7 @@
     "p_two_sided": 0.0,
     "clusters": 199
    },
-   "near-duplicate groups": {
+   "near duplicate groups": {
     "diff": -0.061,
     "ci95": [
      -0.0846,
@@ -789,7 +789,7 @@
     "p_two_sided": 0.0,
     "clusters": 199
    },
-   "near-duplicate groups": {
+   "near duplicate groups": {
     "diff": -0.1726,
     "ci95": [
      -0.1965,
@@ -818,7 +818,7 @@
     "p_two_sided": 0.784,
     "clusters": 199
    },
-   "near-duplicate groups": {
+   "near duplicate groups": {
     "diff": 0.0055,
     "ci95": [
      -0.026,
@@ -847,7 +847,7 @@
     "p_two_sided": 0.0,
     "clusters": 199
    },
-   "near-duplicate groups": {
+   "near duplicate groups": {
     "diff": 0.0429,
     "ci95": [
      0.0164,
@@ -876,7 +876,7 @@
     "p_two_sided": 0.0,
     "clusters": 199
    },
-   "near-duplicate groups": {
+   "near duplicate groups": {
     "diff": -0.1057,
     "ci95": [
      -0.1267,
@@ -905,7 +905,7 @@
     "p_two_sided": 0.0,
     "clusters": 199
    },
-   "near-duplicate groups": {
+   "near duplicate groups": {
     "diff": -0.2318,
     "ci95": [
      -0.2592,
@@ -1108,7 +1108,7 @@
     "clusters": 199
    }
   },
-  "near-duplicate groups": {
+  "near duplicate groups": {
    "lexical": {
     "pairs_given": {
      "precision": 0.9032,
@@ -1196,7 +1196,7 @@
     "n": 10
    }
   },
-  "source-group folds": {
+  "source group folds": {
    "pairs_given": {
     "mean": 0.0162,
     "min": 0.0031,
@@ -1234,7 +1234,7 @@
     "n": 10
    }
   },
-  "near-duplicate-group folds": {
+  "near duplicate group folds": {
    "pairs_given": {
     "mean": 0.0285,
     "min": 0.0285,

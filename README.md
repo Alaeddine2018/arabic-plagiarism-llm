@@ -41,14 +41,14 @@ the dense retriever.
 ```
 araplag/
   corpus.py        reading AraPlagDet
-  plagdet.py       PAN plagdet, per-obfuscation scores, per-document sums for the bootstrap
+  plagdet.py       PAN plagdet, per-obfuscation scores, per document sums for the bootstrap
   text.py          normalization, light stemming, sentences, shingles
   retrieval.py     Wikipedia distractors, BM25, e5 retrieval, rank fusion, candidate voting
-  align.py         n-gram, sentence-overlap and embedding alignment baselines
+  align.py         n-gram, sentence overlap and embedding alignment baselines
   units.py         sentence units and their source windows, merging into passages
   llm.py           prompt, models, yes/no scoring from the logits
   cv.py            folds, threshold selection, AUC, LLM + lexical combination, frozen thresholds
-  groups.py        source groups and near-duplicate groups, grouped folds, overlap across folds
+  groups.py        source groups and near duplicate groups, grouped folds, overlap across folds
   errors.py        where the cases and detections of the full setting go
 scripts/
   retrieve_and_align.py   step 1: retrieval and classical alignment
@@ -62,14 +62,14 @@ scripts/
   semantic_report.py      the semantic scores through the same folds and fusion as the LLMs
   prompt_sensitivity.py   three prompts and three verbalizers on 3,000 test units (GPU)
   prompt_sensitivity_report.py   their unit AUC
-  harder_negatives.py     retrieval and the full pipeline with near-duplicate and topical distractors
+  harder_negatives.py     retrieval and the full pipeline with near duplicate and topical distractors
 results/
   part_overlap.json
   model_versions.json     revision (commit) of every model used
   test/  train/           candidates, step 1 results, and one folder per LLM run
     revision/             revision_analyses.json and folds.json (random and grouped folds)
     semantic/             scores of the semantic models and report.json
-  test/prompt_sensitivity/  log-probabilities of the yes and no tokens, sample index, report.json
+  test/prompt_sensitivity/  log probabilities of the yes and no tokens, sample index, report.json
   test/harder_negatives/  distractor ids, candidates and results of the harder pools
 ```
 
@@ -151,7 +151,7 @@ Folds: five folds of suspicious documents, shuffled with seed 0 (`araplag.cv.fol
 assign whole groups, largest first (`araplag.groups.grouped_folds`); `results/*/revision/folds.json`
 lists every fold and the group of each document. Retrieval: passages of 150 content words without
 overlap, queries of 60 content words with a stride of 30, 20 hits per query, candidate voting with
-(k, v) chosen by cross-validation. Units: sentences, cut at 70 words, paired with the three-sentence
+(k, v) chosen by cross-validation. Units: sentences, cut at 70 words, paired with the three sentence
 source window of highest containment (at least 0.3), cut at 150 words. Thresholds: 33 quantiles,
 merge gaps of 150, 300 and 600 characters, chosen on known sources by plagdet. Bootstrap: 2,000
 resamples, seed 0, of documents or groups; each document keeps the sums from which plagdet is

@@ -6,7 +6,7 @@
         --out results/test/revision
 
 1. frozen      ranks and thresholds fitted on the tuning folds only, then frozen
-2. grouped     the same with folds that keep source groups and near-duplicate groups together
+2. grouped     the same with folds that keep source groups and near duplicate groups together
 3. repeated    the cross-validation repeated with other fold assignments
 4. bootstrap   resampling of groups instead of documents, and the manual paraphrases alone
 5. errors      missed sources, missed windows, rejected units and wrong pairs in the full setting
@@ -62,8 +62,8 @@ def doc_sums(cases, dets, docs):
 
 
 def bootstrap(a, b, clusters, n=2000, seed=0):
-    """Difference of corpus-level plagdet, resampling clusters of documents (rows of a and b are
-    per-document sums; clusters maps each row to its cluster). A cluster drawn twice counts twice."""
+    """Difference of corpus level plagdet, resampling clusters of documents (rows of a and b are
+    per document sums; clusters maps each row to its cluster). A cluster drawn twice counts twice."""
     ids = sorted(set(clusters))
     rows = defaultdict(list)
     for i, c in enumerate(clusters):
@@ -110,7 +110,7 @@ def main():
     F_src, F_dup = grouped_folds(g_src), grouped_folds(g_dup)
     R["groups"] = {}
     for name, g, F in (("documents", {d: d for d in susp}, F0), ("source groups", g_src, F_src),
-                       ("near-duplicate groups", g_dup, F_dup)):
+                       ("near duplicate groups", g_dup, F_dup)):
         sizes = sorted((sum(1 for v in g.values() if v == x) for x in set(g.values())), reverse=True)
         R["groups"][name] = dict(groups=len(sizes), largest=sizes[:5], fold_sizes=[len(f) for f in F],
                                  overlap_across_folds=cross_fold_overlap(susp, F))
@@ -150,7 +150,7 @@ def main():
         log(f"{name:16s} original {row0['pairs_given']['plagdet']:.3f} / {row0['full_bm25']['plagdet']:.3f}"
             f"   frozen {row1['pairs_given']['plagdet']:.3f} / {row1['full_bm25']['plagdet']:.3f}")
 
-    # ---- 4. bootstrap of the frozen results: documents, source groups, near-duplicate groups
+    # ---- 4. bootstrap of the frozen results: documents, source groups, near duplicate groups
     R["bootstrap"] = {}
     for k, setting in ((0, "pairs_given"), (1, "full_bm25")):
         base = doc_sums(cases, dets["lexical"][k], docs)
@@ -161,10 +161,10 @@ def main():
             R["bootstrap"][f"{setting}:{name} - lexical"] = {
                 "documents": bootstrap(x, base, docs, a.resamples),
                 "source groups": bootstrap(x, base, [g_src[d] for d in docs], a.resamples),
-                "near-duplicate groups": bootstrap(x, base, [g_dup[d] for d in docs], a.resamples)}
+                "near duplicate groups": bootstrap(x, base, [g_dup[d] for d in docs], a.resamples)}
             r = R["bootstrap"][f"{setting}:{name} - lexical"]
             log(f"{setting:11s} {name:16s} {r['documents']['diff']:+.3f}  docs {r['documents']['ci95']}  "
-                f"src {r['source groups']['ci95']}  dup {r['near-duplicate groups']['ci95']}")
+                f"src {r['source groups']['ci95']}  dup {r['near duplicate groups']['ci95']}")
 
     # manual paraphrases alone (documents that contain them are resampled)
     para = [c for c in cases if c["obf"].startswith("manual") and "paraph" in c["obf"]]
@@ -194,7 +194,7 @@ def main():
     R["best_fusion"] = best
     pick_sys = {n: s for n, *s in systems if n in ("lexical", best)}
     R["grouped"], R["repeated"] = {}, {}
-    for label, F in (("source groups", F_src), ("near-duplicate groups", F_dup)):
+    for label, F in (("source groups", F_src), ("near duplicate groups", F_dup)):
         R["grouped"][label] = {}
         got = {}
         for n, (units, keys, llm, lex) in pick_sys.items():
@@ -208,8 +208,8 @@ def main():
             R["grouped"][label][f"{setting}: {best} - lexical"] = bootstrap(x, b, [groups[d] for d in docs], a.resamples)
         log(f"grouped {label}: {R['grouped'][label]}")
     for label, make in (("random document folds", lambda s: folds(susp, seed=s)),
-                        ("source-group folds", lambda s: grouped_folds(g_src, seed=s)),
-                        ("near-duplicate-group folds", lambda s: grouped_folds(g_dup, seed=s))):
+                        ("source group folds", lambda s: grouped_folds(g_src, seed=s)),
+                        ("near duplicate group folds", lambda s: grouped_folds(g_dup, seed=s))):
         diffs = defaultdict(list)
         for s in range(1, a.repeats + 1):
             F = make(s)

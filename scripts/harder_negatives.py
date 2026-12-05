@@ -2,11 +2,11 @@
 
 Four pools of distractors are compared, each added to the 570 sources:
   base       the 100,000 Wikipedia articles of the paper
-  near-dup   base + every scanned article that shares three or more eight-word sequences with a
+  near dup   base + every scanned article that shares three or more eight word sequences with a
              source (left out in the paper)
   topical    base + for each source, the 10 articles most similar to it by BM25 among the next
              200,000 articles of the dump
-  all        base + near-dup + topical
+  all        base + near dup + topical
 For each pool: BM25, dense (multilingual-e5-base) and hybrid retrieval with the folds and settings
 of the paper; then, with the BM25 candidates, the lexical score and Qwen2.5 + lexical (frozen
 thresholds), and where the cases and detections go. Units already scored in the paper reuse their
@@ -102,11 +102,11 @@ def main():
 
     base, extra, near = scan_wikipedia(list(src.values()), a.n_base, a.n_extra, a.fake_wiki)
     top = topical(src, extra)
-    log(f"distractors: base {len(base)}, near-duplicates {len(near)}, topical {len(top)} (from {len(extra)})")
+    log(f"distractors: base {len(base)}, near duplicates {len(near)}, topical {len(top)} (from {len(extra)})")
     R["distractors"] = dict(base=len(base), near_duplicates=len(near), topical=len(top), extra_scanned=len(extra))
     with open(os.path.join(a.out, "distractor_ids.json"), "w") as f:
         json.dump(dict(base=sorted(base), near_duplicates=sorted(near), topical=sorted(top)), f)
-    pools = {"base": base, "near-dup": {**base, **near}, "topical": {**base, **top}, "all": {**base, **near, **top}}
+    pools = {"base": base, "near dup": {**base, **near}, "topical": {**base, **top}, "all": {**base, **near, **top}}
 
     # passages of every document once; a pool is a subset of them
     allpass_doc, allpass_tok = [], []
