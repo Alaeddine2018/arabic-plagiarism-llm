@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 title: "Arabic plagiarism detection with LLMs as sentence verifiers: code and results"
 version: 1.1.0
-doi: 10.5281/zenodo.24632976
+doi: 10.5281/zenodo.24632975
 date-released: 2026-12-05
 license: MIT
 repository-code: "https://github.com/Alaeddine2018/arabic-plagiarism-llm"

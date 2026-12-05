@@ -1,6 +1,6 @@
 # Arabic plagiarism detection with LLMs as sentence verifiers
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24632976.svg)](https://doi.org/10.5281/zenodo.24632976)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24632975.svg)](https://doi.org/10.5281/zenodo.24632975)
 
 Code and results for the paper
 
