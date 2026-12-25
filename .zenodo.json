@@ -1,7 +1,7 @@
 {
   "title": "arabic-plagiarism-llm: code and results for Arabic plagiarism detection on AraPlagDet with LLMs as sentence verifiers",
   "upload_type": "software",
-  "description": "Code, retrieval candidates, LLM unit scores and results for the study 'Arabic Plagiarism Detection from Source Retrieval to Passage Localization with Large Language Models as Sentence Verifiers', on the training and test parts of the AraPlagDet / ExAra corpus. Version 1.1.0 adds the analyses of the revision: thresholds frozen on the tuning folds, folds that keep source groups and near duplicate groups together, group bootstrap, Arabic semantic scorers, a prompt and verbalizer check, harder Wikipedia distractors, and a script that rebuilds the tables. The corpus itself is not included; it is available at https://doi.org/10.5281/zenodo.6607799.",
+  "description": "Code, retrieval candidates, LLM unit scores and results for the study 'Arabic Plagiarism Detection from Source Retrieval to Passage Localization with Large Language Models as Sentence Verifiers', on the training and test parts of the AraPlagDet / ExAra corpus. Version 1.1.0 adds the analyses of the revision: thresholds frozen on the tuning folds, folds that keep source groups and near duplicate groups together, group bootstrap, Arabic semantic scorers, a prompt and verbalizer check, harder Wikipedia distractors, and a script that rebuilds the tables. Version 1.2.0 adds the rank reference limited to retrieved pairs. The corpus itself is not included; it is available at https://doi.org/10.5281/zenodo.6607799.",
   "creators": [
     {
       "name": "Saidi, Mohammed El-Fatih",
@@ -28,5 +28,5 @@
       "resource_type": "dataset"
     }
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

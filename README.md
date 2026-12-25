@@ -62,6 +62,7 @@ scripts/
   semantic_report.py      the semantic scores through the same folds and fusion as the LLMs
   prompt_sensitivity.py   three prompts and three verbalizers on 3,000 test units (GPU)
   prompt_sensitivity_report.py   their unit AUC
+  rank_reference.py       rank reference with and without the true pairs missed by retrieval
   harder_negatives.py     retrieval and the full pipeline with near duplicate and topical distractors
 notebooks/
   revision_runs_kaggle.ipynb   the GPU runs of the revision on Kaggle (two T4 GPUs)
@@ -69,7 +70,7 @@ results/
   part_overlap.json
   model_versions.json     revision (commit) of every model used
   test/  train/           candidates, step 1 results, and one folder per LLM run
-    revision/             revision_analyses.json and folds.json (random and grouped folds)
+    revision/             revision_analyses.json, folds.json (random and grouped folds), rank_reference.json
     semantic/             scores of the semantic models and report.json
   test/prompt_sensitivity/  log probabilities of the yes and no tokens, sample index, report.json
   test/harder_negatives/  distractor ids, candidates and results of the harder pools
@@ -134,6 +135,12 @@ python scripts/revision_analyses.py --corpus $CORPUS --part test \
     --runs results/test/llm_allam_qwen results/test/llm_llama results/test/llm_jais \
     --out results/test/revision
 
+# CPU, about four minutes per part: the rank reference limited to the BM25 candidate pairs
+python scripts/rank_reference.py --corpus $CORPUS --part test \
+    --cands results/test/candidates_test.json \
+    --runs results/test/llm_allam_qwen results/test/llm_llama results/test/llm_jais \
+    --out results/test/revision/rank_reference.json
+
 # GPU: semantic scorers, prompt check and harder distractors (test part);
 # notebooks/revision_runs_kaggle.ipynb runs all of them on Kaggle
 python scripts/unit_texts.py --corpus $CORPUS --part test --units results/test/llm_allam_qwen/units.json --out unit_texts_test.jsonl
@@ -162,6 +169,9 @@ computed, so a document drawn twice counts twice. The prompt is in `araplag/llm.
 token identifiers of each model are printed in the logs of `results/*/llm_*` and
 `results/test/prompt_sensitivity/*_info.json`. No model is trained: the checkpoints are used at the
 revisions listed in `results/model_versions.json`.
+
+The full setting reports corpus documents only: the Wikipedia articles compete in retrieval, but
+they are dropped from the candidates before alignment and can never be reported as sources.
 
 The corpus text is not redistributed here. `unit_texts.py` rebuilds the text of every saved unit
 from the corpus and the offsets in `units.json`.

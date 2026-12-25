@@ -1,0 +1,377 @@
+{
+ "part": "train",
+ "true_pairs": 1268,
+ "candidate_pairs": 1642,
+ "all_pairs": 1769,
+ "true_pairs_not_retrieved": 127,
+ "units": 34525,
+ "units_of_true_pairs_not_retrieved": 2108,
+ "results": {
+  "lexical": {
+   "all units": {
+    "pairs_given": {
+     "precision": 0.9404,
+     "recall": 0.9373,
+     "granularity": 1.0018,
+     "plagdet": 0.9376
+    },
+    "full_bm25": {
+     "precision": 0.8861,
+     "recall": 0.8683,
+     "granularity": 1.0019,
+     "plagdet": 0.8759
+    }
+   },
+   "tuning folds": {
+    "pairs_given": {
+     "precision": 0.9404,
+     "recall": 0.9373,
+     "granularity": 1.0018,
+     "plagdet": 0.9376
+    },
+    "full_bm25": {
+     "precision": 0.8861,
+     "recall": 0.8683,
+     "granularity": 1.0019,
+     "plagdet": 0.8759
+    }
+   },
+   "tuning candidates": {
+    "pairs_given": {
+     "precision": 0.9495,
+     "recall": 0.9265,
+     "granularity": 1.0036,
+     "plagdet": 0.9355
+    },
+    "full_bm25": {
+     "precision": 0.9099,
+     "recall": 0.8575,
+     "granularity": 1.0039,
+     "plagdet": 0.8804
+    }
+   }
+  },
+  "allam+lexical": {
+   "all units": {
+    "pairs_given": {
+     "precision": 0.9273,
+     "recall": 0.9588,
+     "granularity": 1.0088,
+     "plagdet": 0.9369
+    },
+    "full_bm25": {
+     "precision": 0.8666,
+     "recall": 0.8882,
+     "granularity": 1.0095,
+     "plagdet": 0.8713
+    }
+   },
+   "tuning folds": {
+    "pairs_given": {
+     "precision": 0.9439,
+     "recall": 0.9564,
+     "granularity": 1.0111,
+     "plagdet": 0.9426
+    },
+    "full_bm25": {
+     "precision": 0.8912,
+     "recall": 0.8849,
+     "granularity": 1.012,
+     "plagdet": 0.8804
+    }
+   },
+   "tuning candidates": {
+    "pairs_given": {
+     "precision": 0.9401,
+     "recall": 0.9578,
+     "granularity": 1.0088,
+     "plagdet": 0.9429
+    },
+    "full_bm25": {
+     "precision": 0.8789,
+     "recall": 0.888,
+     "granularity": 1.0095,
+     "plagdet": 0.8774
+    }
+   }
+  },
+  "qwen+lexical": {
+   "all units": {
+    "pairs_given": {
+     "precision": 0.9716,
+     "recall": 0.9404,
+     "granularity": 1.0148,
+     "plagdet": 0.9457
+    },
+    "full_bm25": {
+     "precision": 0.9441,
+     "recall": 0.8713,
+     "granularity": 1.016,
+     "plagdet": 0.896
+    }
+   },
+   "tuning folds": {
+    "pairs_given": {
+     "precision": 0.9726,
+     "recall": 0.938,
+     "granularity": 1.0124,
+     "plagdet": 0.9465
+    },
+    "full_bm25": {
+     "precision": 0.9455,
+     "recall": 0.8686,
+     "granularity": 1.0134,
+     "plagdet": 0.8967
+    }
+   },
+   "tuning candidates": {
+    "pairs_given": {
+     "precision": 0.9386,
+     "recall": 0.9644,
+     "granularity": 1.0053,
+     "plagdet": 0.9477
+    },
+    "full_bm25": {
+     "precision": 0.8823,
+     "recall": 0.8918,
+     "granularity": 1.0057,
+     "plagdet": 0.8834
+    }
+   }
+  },
+  "jais+lexical": {
+   "all units": {
+    "pairs_given": {
+     "precision": 0.7684,
+     "recall": 0.7741,
+     "granularity": 1.063,
+     "plagdet": 0.7382
+    },
+    "full_bm25": {
+     "precision": 0.6494,
+     "recall": 0.7172,
+     "granularity": 1.0678,
+     "plagdet": 0.6503
+    }
+   },
+   "tuning folds": {
+    "pairs_given": {
+     "precision": 0.7742,
+     "recall": 0.7825,
+     "granularity": 1.0697,
+     "plagdet": 0.7417
+    },
+    "full_bm25": {
+     "precision": 0.6528,
+     "recall": 0.7253,
+     "granularity": 1.0749,
+     "plagdet": 0.6525
+    }
+   },
+   "tuning candidates": {
+    "pairs_given": {
+     "precision": 0.7936,
+     "recall": 0.7687,
+     "granularity": 1.0671,
+     "plagdet": 0.7455
+    },
+    "full_bm25": {
+     "precision": 0.6781,
+     "recall": 0.712,
+     "granularity": 1.0721,
+     "plagdet": 0.6609
+    }
+   }
+  },
+  "llama+lexical": {
+   "all units": {
+    "pairs_given": {
+     "precision": 0.8431,
+     "recall": 0.8599,
+     "granularity": 1.0166,
+     "plagdet": 0.8413
+    },
+    "full_bm25": {
+     "precision": 0.7495,
+     "recall": 0.7973,
+     "granularity": 1.0179,
+     "plagdet": 0.7628
+    }
+   },
+   "tuning folds": {
+    "pairs_given": {
+     "precision": 0.8487,
+     "recall": 0.8484,
+     "granularity": 1.0168,
+     "plagdet": 0.8384
+    },
+    "full_bm25": {
+     "precision": 0.7664,
+     "recall": 0.7857,
+     "granularity": 1.0181,
+     "plagdet": 0.7659
+    }
+   },
+   "tuning candidates": {
+    "pairs_given": {
+     "precision": 0.8538,
+     "recall": 0.8588,
+     "granularity": 1.0135,
+     "plagdet": 0.848
+    },
+    "full_bm25": {
+     "precision": 0.768,
+     "recall": 0.7957,
+     "granularity": 1.0146,
+     "plagdet": 0.7735
+    }
+   }
+  }
+ },
+ "bootstrap": {
+  "pairs_given: allam+lexical - lexical, tuning folds": {
+   "diff": 0.0049,
+   "ci95": [
+    -0.0037,
+    0.0131
+   ],
+   "p_two_sided": 0.241,
+   "clusters": 607
+  },
+  "pairs_given: qwen+lexical - lexical, tuning folds": {
+   "diff": 0.0089,
+   "ci95": [
+    0.0005,
+    0.017
+   ],
+   "p_two_sided": 0.039,
+   "clusters": 607
+  },
+  "pairs_given: jais+lexical - lexical, tuning folds": {
+   "diff": -0.1959,
+   "ci95": [
+    -0.2168,
+    -0.1739
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 607
+  },
+  "pairs_given: llama+lexical - lexical, tuning folds": {
+   "diff": -0.0992,
+   "ci95": [
+    -0.1156,
+    -0.0824
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 607
+  },
+  "pairs_given: allam+lexical - lexical, tuning candidates": {
+   "diff": 0.0074,
+   "ci95": [
+    -0.0009,
+    0.0161
+   ],
+   "p_two_sided": 0.084,
+   "clusters": 607
+  },
+  "pairs_given: qwen+lexical - lexical, tuning candidates": {
+   "diff": 0.0123,
+   "ci95": [
+    0.0046,
+    0.0202
+   ],
+   "p_two_sided": 0.001,
+   "clusters": 607
+  },
+  "pairs_given: jais+lexical - lexical, tuning candidates": {
+   "diff": -0.19,
+   "ci95": [
+    -0.21,
+    -0.1686
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 607
+  },
+  "pairs_given: llama+lexical - lexical, tuning candidates": {
+   "diff": -0.0874,
+   "ci95": [
+    -0.1034,
+    -0.0708
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 607
+  },
+  "full_bm25: allam+lexical - lexical, tuning folds": {
+   "diff": 0.0045,
+   "ci95": [
+    -0.0061,
+    0.0148
+   ],
+   "p_two_sided": 0.415,
+   "clusters": 607
+  },
+  "full_bm25: qwen+lexical - lexical, tuning folds": {
+   "diff": 0.0209,
+   "ci95": [
+    0.0104,
+    0.0313
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 607
+  },
+  "full_bm25: jais+lexical - lexical, tuning folds": {
+   "diff": -0.2234,
+   "ci95": [
+    -0.2433,
+    -0.2031
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 607
+  },
+  "full_bm25: llama+lexical - lexical, tuning folds": {
+   "diff": -0.1099,
+   "ci95": [
+    -0.1256,
+    -0.0933
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 607
+  },
+  "full_bm25: allam+lexical - lexical, tuning candidates": {
+   "diff": -0.003,
+   "ci95": [
+    -0.0138,
+    0.0077
+   ],
+   "p_two_sided": 0.544,
+   "clusters": 607
+  },
+  "full_bm25: qwen+lexical - lexical, tuning candidates": {
+   "diff": 0.0029,
+   "ci95": [
+    -0.0055,
+    0.0115
+   ],
+   "p_two_sided": 0.491,
+   "clusters": 607
+  },
+  "full_bm25: jais+lexical - lexical, tuning candidates": {
+   "diff": -0.2196,
+   "ci95": [
+    -0.2393,
+    -0.1998
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 607
+  },
+  "full_bm25: llama+lexical - lexical, tuning candidates": {
+   "diff": -0.107,
+   "ci95": [
+    -0.126,
+    -0.0886
+   ],
+   "p_two_sided": 0.0,
+   "clusters": 607
+  }
+ }
+}

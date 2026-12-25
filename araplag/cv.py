@@ -77,19 +77,25 @@ def rank_in(ref, x):
     return (lo + hi) / 2 / len(ref)
 
 
-def evaluate_frozen(units, keys, llm, lex, cases, F, true_pairs, cand_pairs):
+def evaluate_frozen(units, keys, llm, lex, cases, F, true_pairs, cand_pairs, reference_pairs=None):
     """Like evaluate(), but nothing is computed on the held out fold before it is scored: the ranks of
     the combination are taken within the units of the tuning folds, the threshold grid is made of
     quantiles of the tuning units, and the chosen (threshold, gap) is then applied unchanged.
-    llm is None for the lexical score alone, lex is None for an LLM score alone."""
+    llm is None for the lexical score alone, lex is None for an LLM score alone.
+    reference_pairs limits the reference sample to the units of these pairs (default: every pair)."""
     n = len(lex) if lex is not None else len(llm)
     owner = np.full(n, None, dtype=object)
     for p, ks in keys.items():
         owner[ks] = p[0]
+    allowed = np.ones(n, dtype=bool)
+    if reference_pairs is not None:
+        allowed[:] = False
+        for p in reference_pairs:
+            allowed[keys.get(p, [])] = True
     chosen, given, full = [], [], []
     for f in F:
         rest = set().union(*[g for g in F if g is not f])
-        tune = np.array([d in rest for d in owner])
+        tune = np.array([d in rest for d in owner]) & allowed
         if llm is not None and lex is not None:
             scores = (rank_in(llm[tune], llm) + rank_in(lex[tune], lex)) / 2
         else:
